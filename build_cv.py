@@ -25,7 +25,8 @@ from pathlib import Path
 # по нему строятся canonical, hreflang, og:url и @id в JSON-LD.
 САЙТ = "https://miniwe.github.io/"
 ПРОФИЛИ = ["https://github.com/miniwe", "https://t.me/miniwe",
-           "https://www.linkedin.com/in/vitaly-dryukov-a63a0669/", САЙТ]
+           "https://www.linkedin.com/in/vitaly-dryukov-a63a0669/",
+           "https://www.reddit.com/user/MessirVdr/", САЙТ]
 
 # Каждый язык живёт по своему подпути: /ru/, /en/, /az/. Русская лежит ещё
 # и в корне — это основной адрес, его дают в отклике на вакансию, поэтому
@@ -67,6 +68,14 @@ def наверх(путь: str) -> str:
     "формат", "working", "iş formatı",         # формат работы
 }
 СТЕК_РАЗДЕЛ = {"стек", "stack", "stek"}
+
+# Кейсы и опыт на экране — две вкладки. Оба раздела длинные, вместе они дают
+# простыню, в которой читатель-нетехнарь не находит, где кончаются кейсы и
+# начинается место работы. В печати вкладки распускаются и идут
+# последовательно — кейсы, потом опыт (решение человека 2026-12-07).
+# Порядок списка задаёт и порядок корешков, и порядок в печати.
+ВО_ВКЛАДКИ = [("ключевые", "selected", "esas"),
+              ("опыт", "experience", "is tecrubesi")]
 
 # Контакты собираются не из раздела, а из шапки Markdown, поэтому заголовок
 # к ним приходится называть здесь — единственная строка интерфейса в сборщике.
@@ -212,6 +221,39 @@ def теги(текст: str, словарь: list, предел: int = 7) -> st
         return ""
     чипы = "".join(f"<span>{html.escape(с)}</span>" for с in найдено[:предел])
     return f'<p class="теги">{чипы}</p>'
+
+
+def номер_вкладки(заголовок: str):
+    з = без_диакритики(заголовок)
+    for н, ключи in enumerate(ВО_ВКЛАДКИ):
+        if any(з.startswith(без_диакритики(к)) for к in ключи):
+            return н
+    return None
+
+
+def вкладками(разделы: list) -> str:
+    """`разделы` — [(заголовок, html)] в порядке появления. Два раздела из
+    ВО_ВКЛАДКИ сворачиваются в один блок вкладок на месте первого из них.
+    Переключение на :checked, без скриптов: так оно работает и печатается
+    само, ценой более слабой семантики, чем у настоящего tablist."""
+    номера = {i: номер_вкладки(з) for i, (з, _) in enumerate(разделы)
+              if номер_вкладки(з) is not None}
+    if sorted(номера.values()) != list(range(len(ВО_ВКЛАДКИ))):
+        return "".join(h for _, h in разделы)  # источник изменился — без вкладок
+    место = min(номера)
+    по_вкладкам = sorted(номера, key=lambda i: номера[i])
+    радио = "".join(
+        f'<input type="radio" name="вкладка" id="в-{номера[i] + 1}" '
+        f'{"checked" if номера[i] == 0 else ""}>' for i in по_вкладкам)
+    корешки = "".join(f'<label for="в-{номера[i] + 1}">'
+                      f'{html.escape(разделы[i][0])}</label>' for i in по_вкладкам)
+    панели = "".join(f'<div class="панель п{номера[i] + 1}">{разделы[i][1]}</div>'
+                     for i in по_вкладкам)
+    блок = (f'<div class="вкладки">{радио}'
+            f'<nav class="корешки">{корешки}</nav>{панели}</div>')
+    прочее = [(i, h) for i, (_, h) in enumerate(разделы) if i not in номера]
+    return ("".join(h for i, h in прочее if i < место) + блок
+            + "".join(h for i, h in прочее if i > место))
 
 
 def блок_в_html(блок: str, словарь: list = ()) -> str:
@@ -413,7 +455,10 @@ def собрать(язык, путь, исходник, метка, локал�
         блоки = [b for b in блоки if b.strip() and не_старее(b, заголовок)]
         тело = "".join(блок_в_html(b, словарь) for b in блоки)
         кусок = f'<section><h2>{html.escape(заголовок)}</h2>{тело}</section>'
-        (сайдбар if в_сайдбар(заголовок) else основное).append(кусок)
+        if в_сайдбар(заголовок):
+            сайдбар.append(кусок)
+        else:
+            основное.append((заголовок, кусок))
 
     вверх = наверх(путь)
     переключатель = " ".join(
@@ -439,7 +484,7 @@ def собрать(язык, путь, исходник, метка, локал�
                           контактные_данные(контакты), навыки,
                           цель(текст), изменено),
         контакты=контакт_html, сайдбар="".join(сайдбар),
-        основное="".join(основное), переключатель=переключатель,
+        основное=вкладками(основное), переключатель=переключатель,
     ), encoding="utf-8")
     print(f"  /{путь}  → {файл}  ({len(сайдбар)} слева, {len(основное)} справа, "
           f"description {len(опис)} знаков, knowsAbout {len(навыки)})")
@@ -508,6 +553,27 @@ h2{{font-family:var(--шрифт-заголовки);font-size:15px;letter-spaci
 .справа section:last-child::after{{display:none}}
 .справа p{{margin:0 0 12px;color:var(--текст-2)}}
 /* ── записи ── */
+/* ── вкладки «кейсы / опыт» ── */
+.вкладки{{position:relative}}
+.вкладки>input{{position:absolute;opacity:0;width:1px;height:1px;margin:0}}
+.корешки{{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px;padding-left:40px}}
+.корешки label{{cursor:pointer;font-family:var(--шрифт-заголовки);font-size:12.5px;
+  font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--серый);
+  padding:9px 16px;border:1px solid var(--линия);border-radius:999px;background:#fff;
+  transition:color .15s,border-color .15s,background .15s}}
+.корешки label:hover{{color:var(--акцент);border-color:var(--акцент)}}
+.вкладки>.панель{{display:none}}
+/* Заголовок раздела внутри панели повторяет корешок — на экране он лишний,
+   в печати возвращается (см. блок печати). */
+.панель>section>h2{{display:none}}
+.вкладки>input:nth-of-type(1):checked~.панель.п1,
+.вкладки>input:nth-of-type(2):checked~.панель.п2{{display:block}}
+.вкладки>input:nth-of-type(1):checked~.корешки label[for="в-1"],
+.вкладки>input:nth-of-type(2):checked~.корешки label[for="в-2"]
+  {{background:var(--тёмный);border-color:var(--тёмный);color:#fff}}
+.вкладки>input:nth-of-type(1):focus-visible~.корешки label[for="в-1"],
+.вкладки>input:nth-of-type(2):focus-visible~.корешки label[for="в-2"]
+  {{outline:2px solid var(--акцент);outline-offset:2px}}
 .запись{{margin:0 0 20px}}
 .запись h3{{font-family:var(--шрифт-заголовки);margin:0 0 5px;font-size:16.5px;font-weight:700;line-height:1.35;
   display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;align-items:baseline}}
@@ -555,6 +621,8 @@ em{{color:var(--серый);font-size:13.5px}}
   .справа section{{padding-left:26px}}
   .справа section::before{{left:0;width:13px;height:13px;top:5px}}
   .справа section::after{{left:6px;top:20px}}
+  .корешки{{padding-left:0;gap:8px;margin-bottom:18px}}
+  .корешки label{{font-size:11.5px;padding:8px 13px;letter-spacing:.09em}}
   .запись h3{{display:block;font-size:16px}}
   p.теги span{{font-size:11.5px;padding:3px 7px}}
   .запись .дата{{display:block;margin-top:2px;font-size:13px}}
@@ -600,6 +668,12 @@ em{{color:var(--серый);font-size:13.5px}}
   p.теги span{{font-size:7.2pt;padding:1.5px 5px;border-radius:2px}}
   code{{background:#eceff3;font-size:8.4pt}}
   a{{color:#000;text-decoration:none}}
+  /* Вкладки — экранный приём. На бумаге нет переключателя, поэтому
+     корешки убираются, а обе панели печатаются подряд: кейсы, потом опыт. */
+  .вкладки>input,.корешки{{display:none}}
+  .вкладки>.панель{{display:block}}
+  .панель>section>h2{{display:block}}
+
   /* Целую секцию «не рвать» нельзя: «Опыт работы» длиннее страницы и
      улетает целиком, оставляя пустоту. Не рвутся только записи и их
      заголовки, а заголовок секции не отрывается от первой записи. */

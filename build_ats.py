@@ -31,24 +31,26 @@ from build_cv import ХРАНИЛИЩЕ, КОРЕНЬ, разобрать, бе�
 # На сайте он намеренно сжат, здесь нужен целиком ради ключевых слов.
 НАВЫКИ = {
  "ru": [
-  ("Языки и платформы", "Node.js, TypeScript, JavaScript, PHP 8.4, Python, Rust, Go"),
-  ("Бэкенд", "NestJS, Express, Meteor.js, Laravel 12, Symfony, REST, GraphQL, Apollo, OpenAPI, gRPC"),
-  ("Данные и очереди", "PostgreSQL, MySQL, MongoDB, Redis, TypeORM, Sequelize, Prisma, BullMQ, RabbitMQ, транзакции, уровни изоляции, индексы, планы выполнения"),
+  ("ИИ-агенты и процессы", "LLM, агенты, оркестрация агентов, агентные конвейеры, MCP, function calling, структурированный вывод, схемная валидация вывода, повторы, стриминг, prompt engineering, маршрутизация моделей, LiteLLM, OpenRouter, Ollama, RAG, retrieval, векторный поиск, Qdrant, pgvector, BM25, эмбеддинги, multilingual-e5-small"),
+  ("Проверка качества работы ИИ", "оценка качества ИИ, LLM-as-a-judge, эталонные наборы, пороги приёмки, сравнение до/после, стоимость и время единицы работы, телеметрия расхода, OpenTelemetry, воспроизводимость, дрейф оценок, статистика приёмки"),
+  ("Языки и платформы", "Node.js, TypeScript, JavaScript, Python, PHP 8.4, Rust, Go"),
+  ("Бэкенд", "NestJS, Express, Meteor.js, REST, GraphQL, Apollo, OpenAPI, gRPC, Laravel 12, Symfony"),
+  ("Данные и очереди", "PostgreSQL, MySQL, MongoDB, Redis, TypeORM, Sequelize, Prisma, BullMQ, RabbitMQ, транзакции, уровни изоляции, индексы, планы выполнения, пакетная обработка корпусов, обработка больших данных, big data, инкрементальные пересчёты"),
   ("Фронтенд", "React, Redux Toolkit, Redux Saga, Effector, MobX, Next.js, Vue, Inertia.js, FSD, TanStack, Ant Design, Material UI, Tailwind, Sass, PostCSS, BEM, Highcharts, GSAP, SVG"),
   ("Инфраструктура и DevOps", "Docker, docker-compose, multi-stage сборки, CI/CD, GitHub Actions, Caddy, HAProxy, nginx, Linux, Ubuntu, Oracle Cloud, VPS, S3, MinIO, Tailscale"),
-  ("ИИ и машинное обучение", "LLM, RAG, retrieval, векторный поиск, Qdrant, pgvector, BM25, эмбеддинги, multilingual-e5-small, LiteLLM, OpenRouter, Ollama, MCP, агенты, function calling, структурированный вывод, стриминг, prompt engineering, оценка качества, эталонные наборы"),
   ("Качество и эксплуатация", "Jest, Playwright, автотесты, E2E, структурные логи, health-checks, метрики, мониторинг, поэтапные выкатки"),
   ("ГИС и данные", "Leaflet, H3, Google Maps API, Яндекс.Карты API, Sentinel-2, Google Earth Engine, Copernicus"),
   ("Требования и анализ", "сбор требований у заказчика, пользовательские сценарии, критерии приёмки, чек-лист соответствия ТЗ, проектирование интеграций, контракты OpenAPI, оценка сроков и бюджета, координация разработчиков"),
   ("Методология", "Agile, Scrum, Kanban, Waterfall, Jira, Confluence, Trello, диаграмма Ганта, код-ревью, технические собеседования, архитектурные решения (ADR), Johnny.Decimal, PARA"),
  ],
  "en": [
-  ("Languages and platforms", "Node.js, TypeScript, JavaScript, PHP 8.4, Python, Rust, Go"),
-  ("Backend", "NestJS, Express, Meteor.js, Laravel 12, Symfony, REST, GraphQL, Apollo, OpenAPI, gRPC"),
-  ("Data and queues", "PostgreSQL, MySQL, MongoDB, Redis, TypeORM, Sequelize, Prisma, BullMQ, RabbitMQ, transactions, isolation levels, indexes, query plans"),
+  ("AI agents and processes", "LLM, agents, agent orchestration, agentic pipelines, MCP, function calling, structured outputs, schema validation with retries, streaming, prompt engineering, model routing, LiteLLM, OpenRouter, Ollama, RAG, retrieval, vector search, Qdrant, pgvector, BM25, embeddings, multilingual-e5-small"),
+  ("AI quality evaluation", "AI evaluation, LLM-as-a-judge, reference sets, acceptance thresholds, before/after comparison, cost and time per unit of work, spend telemetry, OpenTelemetry, reproducibility, score drift, acceptance statistics"),
+  ("Languages and platforms", "Node.js, TypeScript, JavaScript, Python, PHP 8.4, Rust, Go"),
+  ("Backend", "NestJS, Express, Meteor.js, REST, GraphQL, Apollo, OpenAPI, gRPC, Laravel 12, Symfony"),
+  ("Data and queues", "PostgreSQL, MySQL, MongoDB, Redis, TypeORM, Sequelize, Prisma, BullMQ, RabbitMQ, transactions, isolation levels, indexes, query plans, batch processing of corpora, big data processing, big data, incremental recomputation"),
   ("Frontend", "React, Redux Toolkit, Redux Saga, Effector, MobX, Next.js, Vue, Inertia.js, FSD, TanStack, Ant Design, Material UI, Tailwind, Sass, PostCSS, BEM, Highcharts, GSAP, SVG"),
   ("Infrastructure and DevOps", "Docker, docker-compose, multi-stage builds, CI/CD, GitHub Actions, Caddy, HAProxy, nginx, Linux, Ubuntu, Oracle Cloud, VPS, S3, MinIO, Tailscale"),
-  ("AI and machine learning", "LLM, RAG, retrieval, vector search, Qdrant, pgvector, BM25, embeddings, multilingual-e5-small, LiteLLM, OpenRouter, Ollama, MCP, agents, function calling, structured outputs, streaming, prompt engineering, evaluation, reference sets"),
   ("Quality and operations", "Jest, Playwright, automated tests, E2E, structured logging, health checks, metrics, monitoring, staged rollouts"),
   ("GIS and data", "Leaflet, H3, Google Maps API, Yandex Maps API, Sentinel-2, Google Earth Engine, Copernicus"),
   ("Requirements and analysis", "requirements elicitation, user scenarios, acceptance criteria, specification conformance checklists, integration design, OpenAPI contracts, effort and budget estimation, developer coordination"),
@@ -56,12 +58,13 @@ from build_cv import ХРАНИЛИЩЕ, КОРЕНЬ, разобрать, бе�
  ],
 }
 НАВЫКИ["az"] = [
-  ("Dillər və platformalar", "Node.js, TypeScript, JavaScript, PHP 8.4, Python, Rust, Go"),
-  ("Backend", "NestJS, Express, Meteor.js, Laravel 12, Symfony, REST, GraphQL, Apollo, OpenAPI, gRPC"),
-  ("Data və növbələr", "PostgreSQL, MySQL, MongoDB, Redis, TypeORM, Sequelize, Prisma, BullMQ, RabbitMQ, tranzaksiyalar, təcrid səviyyələri, indekslər, icra planları"),
+  ("Sİ agentləri və prosesləri", "LLM, agentlər, agentlərin təşkili, agent kanalları, MCP, function calling, strukturlaşdırılmış çıxış, sxem üzrə yoxlama və təkrar, strim, prompt engineering, model marşrutlaşdırılması, LiteLLM, OpenRouter, Ollama, RAG, retrieval, vektor axtarış, Qdrant, pgvector, BM25, embedding-lər, multilingual-e5-small"),
+  ("Sİ keyfiyyətinin yoxlanması", "Sİ keyfiyyətinin qiymətləndirilməsi, LLM-as-a-judge, etalon dəstlər, qəbul hədləri, əvvəl/sonra müqayisəsi, iş vahidinin dəyəri və vaxtı, xərc telemetriyası, OpenTelemetry, təkrarlanabilirlik, qiymət dreyfi"),
+  ("Dillər və platformalar", "Node.js, TypeScript, JavaScript, Python, PHP 8.4, Rust, Go"),
+  ("Backend", "NestJS, Express, Meteor.js, REST, GraphQL, Apollo, OpenAPI, gRPC, Laravel 12, Symfony"),
+  ("Data və növbələr", "PostgreSQL, MySQL, MongoDB, Redis, TypeORM, Sequelize, Prisma, BullMQ, RabbitMQ, tranzaksiyalar, təcrid səviyyələri, indekslər, icra planları, korpusların paket emalı, böyük verilənlərin emalı, big data, artımlı yenidən hesablamalar"),
   ("Frontend", "React, Redux Toolkit, Redux Saga, Effector, MobX, Next.js, Vue, Inertia.js, FSD, TanStack, Ant Design, Material UI, Tailwind, Sass, PostCSS, BEM, Highcharts, GSAP, SVG"),
   ("İnfrastruktur və DevOps", "Docker, docker-compose, multi-stage yığımlar, CI/CD, GitHub Actions, Caddy, HAProxy, nginx, Linux, Ubuntu, Oracle Cloud, VPS, S3, MinIO, Tailscale"),
-  ("Süni intellekt və maşın öyrənməsi", "LLM, RAG, retrieval, vektor axtarış, Qdrant, pgvector, BM25, embedding-lər, multilingual-e5-small, LiteLLM, OpenRouter, Ollama, MCP, agentlər, function calling, strukturlaşdırılmış çıxış, strim, prompt engineering, keyfiyyətin qiymətləndirilməsi, etalon dəstlər"),
   ("Keyfiyyət və istismar", "Jest, Playwright, avtotestlər, E2E, struktur loqlar, health-check-lər, metriklər, monitorinq, mərhələli yayımlar"),
   ("GIS və data", "Leaflet, H3, Google Maps API, Yandex Xəritələr API, Sentinel-2, Google Earth Engine, Copernicus"),
   ("Tələblər və analiz", "sifarişçidən tələblərin toplanması, istifadəçi ssenariləri, qəbul meyarları, texniki tapşırığa uyğunluq checklist-i, inteqrasiyaların layihələndirilməsi, OpenAPI kontraktları, müddət və büdcənin qiymətləndirilməsi, developerlərin koordinasiyası"),
@@ -157,6 +160,7 @@ def контакты_строками(контакты, язык):
             (r"Telegram\s*\[?@?([\w]+)", {"ru": "Telegram", "en": "Telegram"}),
             (r"(github\.com/[\w-]+)", {"ru": "GitHub", "en": "GitHub"}),
             (r"(linkedin\.com/in/[\w-]+)", {"ru": "LinkedIn", "en": "LinkedIn", "az": "LinkedIn"}),
+            (r"(reddit\.com/user/[\w-]+)", {"ru": "Reddit", "en": "Reddit", "az": "Reddit"}),
             (r"(miniwe\.github\.io)", {"ru": "Сайт", "en": "Website", "az": "Veb-sayt"})]:
         м = re.search(шаблон, текст)
         if м:
